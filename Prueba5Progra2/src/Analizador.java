@@ -47,4 +47,41 @@ public class Analizador {
         recorrerYContar(raiz, conteo);
         return conteo;
     }
+    
+    private void recorrerYBuscar(File raiz, String texto, StringBuilder resultados, int[] cantEncontrados){
+        File[] contenido = raiz.listFiles();
+        if(contenido == null){
+            return;
+        } 
+        for (File actual : contenido){
+            if(actual.isDirectory()){
+                recorrerYBuscar(actual, texto, resultados, cantEncontrados);
+            } else if (actual.isFile()){
+                if(actual.getName().toLowerCase().contains(texto)){
+                    resultados.append(actual.getAbsolutePath()).append("\n");
+                    cantEncontrados[0]++;
+                }
+            }
+        }
+    }
+    
+    public String buscarNombre(File raiz, String texto, int[] cantEncontrados){
+        StringBuilder resultados = new StringBuilder();
+        String textoLower = texto.toLowerCase();
+        cantEncontrados[0] = 0;
+        recorrerYBuscar(raiz, textoLower, resultados, cantEncontrados);
+        return resultados.toString();
+    }
+    
+    public static File validarDir(String ruta){
+        if(ruta == null || ruta.trim().isEmpty()){
+            return null;
+        }
+        File f = new File(ruta.trim());
+        if(!f.exists() || !f.isDirectory()){
+            return null;
+        }
+        return f;
+    }
+    
 }
